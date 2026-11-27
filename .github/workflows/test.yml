@@ -15,7 +15,7 @@ jobs:
         os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: Homebrew/actions/setup-homebrew@master
+      - uses: Homebrew/actions/setup-homebrew@main
       - run: brew install nekrasovdmytro/aurel/aurel
       - run: aurel --version
       - run: brew test nekrasovdmytro/aurel/aurel
