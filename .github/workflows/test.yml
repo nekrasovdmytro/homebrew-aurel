@@ -1,0 +1,31 @@
+# From a clean machine: brew install from this tap → aurel --version, brew test, and one task against a fake model.
+name: test
+on:
+  push:
+  workflow_dispatch:
+  schedule: [{cron: "17 6 * * 1"}]          # weekly, so a Homebrew change that breaks the formula shows up
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - run: brew install nekrasovdmytro/aurel/aurel
+      - run: aurel --version
+      - run: brew test nekrasovdmytro/aurel/aurel
+      - uses: actions/checkout@v4               # only for the fake model in its tests/fakes
+        with: {repository: nekrasovdmytro/aurel-cli, path: src}
+      - name: aurel -p with a fake model
+        run: |
+          cd src
+          python3 -c 'import sys, time; sys.path.insert(0, "."); from tests.fakes.model_server import FakeModel; s = FakeModel([{"text": "hello from the fake model"}]); open("../url", "w").write(s.url); time.sleep(120)' &
+          for i in 1 2 3 4 5 6 7 8 9 10; do [ -s ../url ] && break; sleep 1; done
+          cd .. && mkdir work && cd work
+          out=$(OPENAI_BASE_URL=$(cat ../url) OPENAI_API_KEY=fake-not-a-key aurel -p "say hello" --model openai:fake)
+          echo "$out"; echo "$out" | grep -q "hello from the fake model"
