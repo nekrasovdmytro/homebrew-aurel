@@ -2,8 +2,8 @@
 class Aurel < Formula
   desc "Open agent harness for the terminal that works with every connection of your Aurel workspace"
   homepage "https://github.com/nekrasovdmytro/aurel-cli"
-  url "https://github.com/nekrasovdmytro/aurel-cli/releases/download/v0.2.1/aurel_cli-0.2.1.tar.gz"
-  sha256 "c40eb321c5b968484fb0addff7ac905d42b6f58a151a8c514d2618fb189dc6da"
+  url "https://github.com/nekrasovdmytro/aurel-cli/releases/download/v0.3.0/aurel_cli-0.3.0.tar.gz"
+  sha256 "7d9f3026182e0826b796768781d70dab0c67ed0c9c73856fea6e4cf379b393ee"
   license "MIT"
 
   depends_on "python@3.12"
