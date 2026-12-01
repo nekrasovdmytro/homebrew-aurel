@@ -1,16 +1,19 @@
-# aurel — Homebrew tap
+# aurel — Homebrew Tap for the Terminal AI Agent CLI
 
 ```sh
 brew install nekrasovdmytro/aurel/aurel
 ```
 
-**aurel is an agent harness for the terminal**, in the same family as Claude Code and Codex. Start it in a folder and it reads,
-searches and edits your files, runs commands in a sandbox and asks before anything that changes your machine. It works on its
-own with any model you have a key for. Connect it to an [Aurel](https://ai-agents-farm.de/cli) workspace and the same prompt
-also runs your business setup: agents, workflows, connections, approvals, the database.
+**`aurel` is an open-source, zero-dependency terminal agent harness** for local sandboxed coding and secure connections to hosted or
+private-VPN/VPS [Aurel](https://ai-agents-farm.de/cli) workspaces. Start it in any project folder and it reads, searches and edits
+code inside an OS sandbox (`sandbox-exec` / `bwrap`) with any model (Anthropic, OpenRouter, OpenAI, Ollama, LM Studio, or workspace
+credit). Pair it with an Aurel workspace to query private **RAG knowledge bases** (`aurel rag`), call **100+ connectors**, run
+multi-trigger workflows, inspect logs/databases, and manage workspace setup as code — while every outbound send, post, payment or
+delete stays a `✅` draft approved by a human.
 
-Source, issues and the full manual: [nekrasovdmytro/aurel-cli](https://github.com/nekrasovdmytro/aurel-cli). MIT licence,
-Python standard library only (3.9+).
+- **Dev console & full guide:** [ai-agents-farm.de/cli](https://ai-agents-farm.de/cli)
+- **Source, issues & test matrix:** [nekrasovdmytro/aurel-cli](https://github.com/nekrasovdmytro/aurel-cli) · [TEST-MATRIX.md](https://github.com/nekrasovdmytro/aurel-cli/blob/main/docs/TEST-MATRIX.md)
+- **Runtime:** Python 3.9+ stdlib only (0 third-party packages), MIT license.
 
 ## Why use only the CLI
 
@@ -79,11 +82,12 @@ Workspace commands without a workspace print one line on how to connect one; eve
 | `aurel -p "TASK"` · `--json` | one task, answer on stdout · JSON lines for scripts |
 | `aurel login URL` · `aurel use NAME` · `aurel logout` | connect a workspace · switch · forget it on this computer |
 | `aurel ws` · `aurel agents` · `aurel ask AGENT "…"` | the workspace at a glance · the team · one message to one agent |
+| `aurel rag "QUERY"` · `aurel rag status` | search private workspace RAG knowledge · inspect indexed collections |
 | `aurel workflows` · `run ID name=value` · `watch RUN` | list, run with inputs, follow a run step by step |
 | `aurel approvals` · `aurel logs` · `aurel credit` | drafts waiting for a person · problems and recent tasks · today's AI budget |
 | `aurel setup export\|plan\|apply FILE` · `undo ID` | the whole workspace setup as one JSON file |
 | `aurel models` · `aurel keys set PROVIDER` | every model you can use now · save your own key |
-| `aurel doctor` · `aurel update` | check everything · is there a newer release |
+| `aurel doctor` · `aurel update [--apply]` · `aurel upgrade` | check everything (incl. `AUREL_CA_BUNDLE`) · check or run upgrade |
 
 Inside the agent, `/help` lists every slash command. The full list is in the
 [aurel-cli README](https://github.com/nekrasovdmytro/aurel-cli#every-command).
